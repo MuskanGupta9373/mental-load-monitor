@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080713">
+    <title>Mental Load Monitor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="particle-background" id="particles"></div>
+
+    <div class="app-container">
+        <header class="header">
+            <div class="brain-logo">
+                <div class="brain-orbit"></div>
+                <span>🧠</span>
+            </div>
+            <h1>Mental Load Monitor</h1>
+            <p>Your personal student wellness and productivity assistant</p>
+        </header>
+
+        <section class="toolbar">
+            <div class="date-control">
+                <label for="selectedDate">Select date</label>
+                <input type="date" id="selectedDate">
+            </div>
+            <button class="analyze-btn" id="analyzeBtn">⚡ Analyze</button>
+            <div class="toolbar-spacer"></div>
+            <button class="checkin-btn" id="checkInBtn">☷ Daily Check-in</button>
+            <button class="export-btn" id="exportBtn">↓ Export Report</button>
+        </section>
+
+       <section class="coral-banner">
+    <span class="coral-icon">✦</span>
+    <div>
+        <strong>Local Data Storage</strong>
+        <p>Your tasks, calendar events and wellbeing records are saved in your browser.</p>
+    </div>
+    <span class="connection-status">LOCAL STORAGE</span>
+</section>
+        <main class="dashboard">
+            <section class="card score-card">
+                <div class="card-heading">
+                    <h2><span>◉</span> TODAY'S MENTAL LOAD</h2>
+                    <span class="heading-dot"></span>
+                </div>
+                <div class="score-content">
+                    <div class="score-number" id="loadScore">--</div>
+                    <div class="score-total">/ 100</div>
+                </div>
+                <div class="score-meter">
+                    <div class="score-meter-fill" id="scoreMeter"></div>
+                </div>
+                <div class="score-footer">
+                    <span class="score-status" id="loadStatus">NOT ANALYZED</span>
+                    <span class="score-caption">Mental load indicator</span>
+                </div>
+            </section>
+
+            <section class="card recommendation-card">
+                <div class="card-heading">
+                    <h2><span>✧</span> RECOMMENDATION</h2>
+                </div>
+                <div class="recommendation-content">
+                    <div class="recommendation-icon" id="recommendationIcon">✦</div>
+                    <div>
+                        <h3 id="recommendationTitle">Awaiting Analysis</h3>
+                        <p id="recommendationText">
+                            Analyze your workload to receive personalized recommendations.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card stress-card">
+                <div class="card-heading">
+                    <h2><span>⚠</span> STRESS FACTORS</h2>
+                    <span class="card-subtitle">LOAD CONTRIBUTORS</span>
+                </div>
+                <div class="stress-list" id="stressFactors">
+                    <div class="empty-state">Analyze your data to see stress factors.</div>
+                </div>
+            </section>
+
+            <section class="card wellbeing-card">
+                <div class="card-heading">
+                    <h2><span>♡</span> TODAY'S WELLBEING</h2>
+                </div>
+                <div class="wellbeing-grid">
+                    <div class="wellbeing-item">
+                        <span class="wellbeing-icon">☾</span>
+                        <div>
+                            <span class="wellbeing-label">Sleep</span>
+                            <strong id="sleepValue">--</strong>
+                        </div>
+                    </div>
+                    <div class="wellbeing-item">
+                        <span class="wellbeing-icon">☀</span>
+                        <div>
+                            <span class="wellbeing-label">Mood</span>
+                            <strong id="moodValue">--</strong>
+                        </div>
+                    </div>
+                    <div class="wellbeing-item">
+                        <span class="wellbeing-icon">⌁</span>
+                        <div>
+                            <span class="wellbeing-label">Study hours</span>
+                            <strong id="studyValue">--</strong>
+                        </div>
+                    </div>
+                    <div class="wellbeing-item">
+                        <span class="wellbeing-icon">⚡</span>
+                        <div>
+                            <span class="wellbeing-label">Energy</span>
+                            <strong id="energyValue">--</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+<!-- TASK PROGRESS DASHBOARD -->
+<section class="progress-dashboard">
+
+    <div class="section-heading">
+        <h2>📊 Productivity Overview</h2>
+        <p>Track your daily task completion</p>
+    </div>
+
+    <div class="progress-stats">
+
+        <div class="progress-card">
+            <h3 id="totalTasksCount">0</h3>
+            <p>Total Tasks</p>
+        </div>
+
+        <div class="progress-card">
+            <h3 id="completedTasksCount">0</h3>
+            <p>Completed</p>
+        </div>
+
+        <div class="progress-card">
+            <h3 id="pendingTasksCount">0</h3>
+            <p>Pending</p>
+        </div>
+
+        <div class="progress-card">
+            <h3 id="overdueTasksCount">0</h3>
+            <p>Overdue</p>
+        </div>
+
+    </div>
+
+    <div class="overall-progress-card">
+
+        <div class="progress-heading">
+            <h3>Overall Completion</h3>
+            <span id="completionPercentage">0%</span>
+        </div>
+
+        <div class="progress-track">
+            <div id="completionProgressBar"></div>
+        </div>
+
+        <p id="completionSummary">0 of 0 tasks completed</p>
+
+    </div>
+
+    <div class="category-progress-card">
+
+        <h3>Category-wise Progress</h3>
+
+        <div id="categoryProgressList"></div>
+
+    </div>
+
+</section>
+
+<!-- CALENDAR SECTION -->
+<section class="card calendar-card">
+    <div class="card-heading">
+        <h2><span>▦</span> MY CALENDAR</h2>
+        <span class="card-subtitle">PLAN YOUR SCHEDULE</span>
+    </div>
+
+    <!-- Calendar Navigation -->
+    <div class="calendar-header">
+        <button type="button" id="prevMonth" class="calendar-nav">
+            &#10094;
+        </button>
+
+        <h3 id="calendarMonthYear">December 2026</h3>
+
+        <button type="button" id="nextMonth" class="calendar-nav">
+            &#10095;
+        </button>
+    </div>
+
+    <button type="button" id="todayBtn" class="calendar-today-btn">
+        Today
+    </button>
+
+    <!-- Weekday Names -->
+    <div class="calendar-weekdays">
+        <span>Sun</span>
+        <span>Mon</span>
+        <span>Tue</span>
+        <span>Wed</span>
+        <span>Thu</span>
+        <span>Fri</span>
+        <span>Sat</span>
+    </div>
+
+    <!-- Calendar Dates Generated Through JavaScript -->
+    <div class="calendar-days" id="calendarDays">
+    </div>
+
+    <div class="calendar-legend">
+        <span><i class="calendar-dot today-dot"></i> Today</span>
+        <span><i class="calendar-dot task-dot"></i> Has tasks</span>
+        <span><i class="calendar-dot selected-dot"></i> Selected date</span>
+    </div>
+
+    <div class="manager-divider"></div>
+    
+<!-- ADD CALENDAR EVENT -->
+<div class="calendar-event-form">
+    <h3>Add a Calendar Event</h3>
+
+    <form id="addCalendarEventForm">
+
+        <div class="task-form-group">
+            <label for="calendarEventTitle">Event title</label>
+            <input
+                type="text"
+                id="calendarEventTitle"
+                placeholder="Enter event title..."
+                maxlength="100"
+                required
+            >
+        </div>
+
+        <div class="task-form-group">
+            <label for="calendarEventDate">Event date</label>
+            <input
+                type="date"
+                id="calendarEventDate"
+                required
+            >
+        </div>
+
+        <div class="task-form-group">
+            <label for="calendarEventDescription">
+                Description
+            </label>
+            <textarea
+                id="calendarEventDescription"
+                placeholder="Enter event details..."
+                maxlength="300"
+                rows="3"
+            ></textarea>
+        </div>
+
+        <button
+            type="submit"
+            class="analyze-btn add-task-btn"
+        >
+            + Add Event
+        </button>
+
+    </form>
+</div>
+
+<div class="manager-divider"></div>
+<!-- END ADD CALENDAR EVENT -->
+
+    <!-- Selected Date Tasks -->
+    <div class="calendar-events">
+        <div class="manager-list-heading">
+            <h3 id="selectedCalendarDate">Select a date</h3>
+            <span id="calendarTaskCount">0 tasks</span>
+        </div>
+
+        <div id="calendarTaskList">
+            <div class="empty-state">
+                Select a date to view your scheduled tasks.
+            </div>
+        </div>
+    </div>
+</section>
+<!-- END CALENDAR SECTION -->
+
+
+            <section class="card tasks-card">
+                <div class="card-heading">
+                    <h2><span>▣</span> URGENT PENDING TASKS</h2>
+                    <span class="task-count" id="taskCount">0 TASKS</span>
+                </div>
+                <div class="task-list" id="urgentTasks">
+                    <div class="empty-state">No tasks loaded yet.</div>
+                </div>
+            </section>
+
+            <section class="card mood-card">
+                <div class="card-heading">
+                    <h2><span>⌁</span> WEEKLY MOOD TREND</h2>
+                    <span class="card-subtitle">LAST 7 DAYS</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="moodChart" aria-label="Weekly mood trend chart"></canvas>
+                </div>
+                <div class="chart-legend">
+                    <span class="legend-dot"></span>
+                    Mood score
+                    <span class="legend-note">Scale: 1–5</span>
+                </div>
+            </section>
+
+            <section class="card task-manager-card">
+                <div class="card-heading">
+                    <h2><span>✦</span> MY TASK MANAGER</h2>
+                    <span class="card-subtitle">MANAGE YOUR WORKLOAD</span>
+                </div>
+
+                <form id="addTaskForm">
+                    <div class="task-form-group">
+                        <label for="newTaskTitle">Task name</label>
+                        <input type="text" id="newTaskTitle"
+                            placeholder="Enter your assignment or task..."
+                            maxlength="120" required>
+                    </div>
+
+                    <div class="task-form-row">
+                        <div class="task-form-group">
+                            <label for="newTaskDate">Deadline</label>
+                            <input type="date" id="newTaskDate" required>
+                        </div>
+
+                        <div class="task-form-group">
+                            <label for="newTaskPriority">Priority</label>
+                            <select id="newTaskPriority" required>
+                                <option value="High">High</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="Low">Low</option>
+                            </select>
+                        </div>
+
+                        <div class="task-form-group">
+                            <label for="newTaskCategory">Category</label>
+                            <select id="newTaskCategory" required>
+                                <option value="Study" selected>📚 Study</option>
+                                <option value="Work">💼 Work</option>
+                                <option value="Personal">🏠 Personal</option>
+                                <option value="Health">❤️ Health</option>
+                                <option value="Other">📌 Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="task-form-group">
+    <label for="newTaskRepeat">Repeat task</label>
+    <select id="newTaskRepeat">
+        <option value="None">Does not repeat</option>
+        <option value="Daily">Daily</option>
+        <option value="Weekly">Weekly</option>
+        <option value="Monthly">Monthly</option>
+    </select>
+</div>
+
+                    <button type="submit" class="analyze-btn add-task-btn">
+                        + Add Task
+                    </button>
+                </form>
+                <button
+    type="button"
+    id="enableTaskNotifications"
+    class="analyze-btn add-task-btn">
+    🔔 Enable Task Reminders
+</button>
+
+                <div class="manager-divider"></div>
+
+                <div class="manager-list-heading">
+                    <h3>My Tasks</h3>
+                    <span id="manageTaskCount">0 tasks</span>
+                </div>
+
+                <div class="task-filter-controls">
+                    <div class="task-search-group">
+                        <label for="taskSearch">Search tasks</label>
+                        <input type="search" id="taskSearch"
+                            placeholder="Search by task name...">
+                    </div>
+
+                    <div class="task-filter-row">
+                        <div class="task-filter-group">
+                            <label for="taskStatusFilter">Status</label>
+                            <select id="taskStatusFilter">
+                                <option value="All">All Statuses</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+
+                        <div class="task-filter-group">
+                            <label for="taskPriorityFilter">Priority</label>
+                            <select id="taskPriorityFilter">
+                                <option value="All">All Priorities</option>
+                                <option value="High">High</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Low">Low</option>
+                            </select>
+                        </div>
+
+                        <div class="task-filter-group">
+                            <label for="taskCategoryFilter">Category</label>
+                            <select id="taskCategoryFilter">
+                                <option value="All">All Categories</option>
+                                <option value="Study">📚 Study</option>
+                                <option value="Work">💼 Work</option>
+                                <option value="Personal">🏠 Personal</option>
+                                <option value="Health">❤️ Health</option>
+                                <option value="Other">📌 Other</option>
+                            </select>
+                        </div>
+
+                        <div class="task-filter-group">
+                            <label for="taskSort">Sort by</label>
+                            <select id="taskSort">
+                                <option value="dateAsc">Earliest deadline</option>
+                                <option value="dateDesc">Latest deadline</option>
+                                <option value="priority">Priority</option>
+                                <option value="name">Task name</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="button" id="clearTaskFilters" class="clear-filters-btn">
+                        Clear filters
+                    </button>
+                </div>
+
+                <div id="manageTaskList">
+                    <div class="empty-state">
+                        No tasks added yet. Add your first task above!
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <span>🧠 Mental Load Monitor</span>
+            <span>Made with 💜 for student wellbeing</span>
+        </footer>
+    </div>
+
+    <div class="modal-overlay" id="checkInModal" hidden>
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-eyebrow">DAILY WELLNESS</span>
+                    <h2>Daily Check-in</h2>
+                    <p>How are you feeling today?</p>
+                </div>
+                <button class="close-btn" id="closeModalBtn" aria-label="Close">×</button>
+            </div>
+
+            <form id="checkInForm">
+                <label for="sleepInput">Sleep hours</label>
+                <input type="number" id="sleepInput" min="0" max="24" step="0.5" value="7" required>
+
+                <label for="moodInput">Mood score (1–5)</label>
+                <select id="moodInput" required>
+                    <option value="1">1 — Very low</option>
+                    <option value="2">2 — Low</option>
+                    <option value="3" selected>3 — Okay</option>
+                    <option value="4">4 — Good</option>
+                    <option value="5">5 — Excellent</option>
+                </select>
+
+                <label for="studyInput">Study hours</label>
+                <input type="number" id="studyInput" min="0" max="24" step="0.5" value="5" required>
+
+                <label for="energyInput">Energy level (1–5)</label>
+                <select id="energyInput" required>
+                    <option value="1">1 — Very low</option>
+                    <option value="2">2 — Low</option>
+                    <option value="3" selected>3 — Average</option>
+                    <option value="4">4 — Good</option>
+                    <option value="5">5 — Excellent</option>
+                </select>
+
+                <button type="submit" class="analyze-btn modal-submit">Save Check-in</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="script.js"></script>
+</body>
+</html>

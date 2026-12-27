@@ -1,0 +1,25 @@
+
+{
+  "name": "mental-load-monitor",
+  "version": "1.0.0",
+  "description": "A student productivity and wellbeing dashboard with task management, calendar, and mental load analysis.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "student-productivity",
+    "wellbeing",
+    "task-manager",
+    "calendar",
+    "javascript"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
